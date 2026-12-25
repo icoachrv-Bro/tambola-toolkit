@@ -305,6 +305,167 @@ main.wrap { padding-top: 22px; padding-bottom: 8px; }
     repeating-linear-gradient(45deg, #f6efdc 0 6px, #efe4c8 6px 12px);
 }
 
+/* ---------- Booking allocation ---------- */
+
+.allocation-layout {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 20px;
+  align-items: start;
+  margin-bottom: 10px;
+}
+
+.hint {
+  margin: 6px 0 10px;
+  font-size: 13.5px;
+  color: var(--muted);
+  max-width: 62ch;
+}
+
+.hint code {
+  background: var(--cream-dark);
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-size: 0.92em;
+}
+
+.offers-box {
+  border: 1.5px solid var(--green-100);
+  border-radius: 12px;
+  padding: 14px 16px 6px;
+  margin: 0;
+  background: #fff;
+}
+
+.offers-box legend {
+  font-weight: 700;
+  color: var(--green-800);
+  padding: 0 6px;
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 600;
+  color: var(--green-800);
+  cursor: pointer;
+  margin-bottom: 12px;
+}
+
+.toggle input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--green-700);
+  cursor: pointer;
+}
+
+.offer-rows { display: grid; gap: 9px; }
+.offer-rows.offers-off { opacity: 0.4; }
+
+.offer-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+  font-weight: 600;
+  color: var(--green-800);
+}
+
+.offer-row input[type="number"] {
+  width: 64px;
+  padding: 8px 10px;
+  margin: 0 4px;
+  font-size: 16px;
+  text-align: center;
+  border: 1.5px solid var(--green-100);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--ink);
+}
+
+.offer-row input:focus-visible {
+  outline: 2px solid var(--green-600);
+  outline-offset: 1px;
+}
+
+.message-list {
+  margin: 8px 0;
+  padding: 12px 16px 12px 34px;
+  border-radius: 12px;
+  border: 1.5px solid;
+  font-size: 14.5px;
+}
+
+.message-list li { margin: 3px 0; }
+
+.message-error {
+  background: #fbeeec;
+  border-color: var(--danger);
+  color: #5c211a;
+}
+
+.message-warn {
+  background: #fdf6e0;
+  border-color: var(--gold);
+  color: #5c4a12;
+}
+
+.summary-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0 20px;
+  font-size: 15px;
+  background: #fff;
+}
+
+.summary-table th,
+.summary-table td {
+  border: 1px solid var(--green-100);
+  padding: 8px 11px;
+  text-align: left;
+}
+
+.summary-table thead th {
+  background: var(--green-800);
+  color: var(--cream);
+}
+
+.summary-table tbody tr:nth-child(even) { background: var(--cream); }
+
+.summary-table tfoot td {
+  font-weight: 800;
+  color: var(--green-900);
+  background: var(--green-100);
+}
+
+.player-group { margin-bottom: 26px; }
+
+.player-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.player-head h3 {
+  margin: 0;
+  font-size: 18px;
+  color: var(--green-800);
+}
+
+.btn-small {
+  padding: 7px 12px;
+  font-size: 13.5px;
+}
+
+@media (max-width: 760px) {
+  .allocation-layout { grid-template-columns: 1fr; }
+  .summary-table { font-size: 13.5px; }
+  .summary-table th, .summary-table td { padding: 7px 8px; }
+}
+
 /* ---------- Validator ---------- */
 
 .result {
@@ -456,12 +617,30 @@ main.wrap { padding-top: 22px; padding-bottom: 8px; }
   /* Only the section the user chose to print is shown
      (app.js sets a class on <body> before printing). */
   body.print-generator #strip,
+  body.print-generator #allocation,
   body.print-generator #validator,
   body.print-generator #caller,
   body.print-strip #generator,
+  body.print-strip #allocation,
   body.print-strip #validator,
-  body.print-strip #caller {
+  body.print-strip #caller,
+  body.print-allocation #generator,
+  body.print-allocation #strip,
+  body.print-allocation #validator,
+  body.print-allocation #caller {
     display: none !important;
+  }
+  /* Allocation printout: player headings + their tickets only. */
+  body.print-allocation .allocation-layout,
+  body.print-allocation #allocation-messages,
+  body.print-allocation #allocation-summary,
+  body.print-allocation .player-head .btn {
+    display: none !important;
+  }
+  .player-group {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    margin-bottom: 18px;
   }
   .tickets-grid {
     grid-template-columns: 1fr 1fr;

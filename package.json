@@ -1,1 +1,25 @@
-{"author":"Ravi Parscha","description":"Free open-source organizer toolkit for online Tambola/Housie hosts — tickets, allocation, winner checking and dividend calculation. No login; player data stays in your browser.","homepage":"https://github.com/icoachrv-Bro/tambola-toolkit","keywords":["tambola","housie","bingo","ticket-generator","open-source","india"],"license":"MIT","main":"src/tambola.js","name":"tambola-toolkit","private":true,"repository":{"type":"git","url":"https://github.com/icoachrv-Bro/tambola-toolkit.git"},"scripts":{"test":"node --test"},"version":"0.1.0"}
+{
+  "author": "Ravi Parscha",
+  "description": "Free open-source organizer toolkit for online Tambola/Housie hosts — tickets, allocation, winner checking and dividend calculation. No login; player data stays in your browser.",
+  "homepage": "https://github.com/icoachrv-Bro/tambola-toolkit",
+  "keywords": [
+    "tambola",
+    "housie",
+    "bingo",
+    "ticket-generator",
+    "open-source",
+    "india"
+  ],
+  "license": "MIT",
+  "main": "src/tambola.js",
+  "name": "tambola-toolkit",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/icoachrv-Bro/tambola-toolkit.git"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "version": "0.2.0"
+}

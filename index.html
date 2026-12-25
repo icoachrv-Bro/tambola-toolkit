@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tambola Toolkit — Free Ticket Generator, Validator &amp; Caller Board</title>
-<meta name="description" content="Free open-source organizer toolkit for online Tambola / Housie hosts: valid ticket generator, 6-ticket strip sets, ticket validator and caller board. No login; everything runs in your browser.">
+<title>Tambola Toolkit — Free Ticket Generator, Booking Allocation, Validator &amp; Caller Board</title>
+<meta name="description" content="Free open-source organizer toolkit for online Tambola / Housie hosts: valid ticket generator, booking allocation with free-ticket offers, 6-ticket strip sets, ticket validator and caller board. No login; everything runs in your browser.">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -21,6 +21,7 @@
     <nav class="main-nav" aria-label="Tools">
       <a href="#generator">Tickets</a>
       <a href="#strip">Strip Set</a>
+      <a href="#allocation">Allocation</a>
       <a href="#validator">Validator</a>
       <a href="#caller">Caller Board</a>
     </nav>
@@ -30,8 +31,9 @@
 <main class="wrap">
 
   <p class="intro">
-    Generate valid tickets, check any ticket, and call numbers — right in your
-    browser. <strong>No login, no uploads:</strong> your game data never leaves this device.
+    Generate valid tickets, allocate bookings with free-ticket offers, check any
+    ticket, and call numbers — right in your browser.
+    <strong>No login, no uploads:</strong> your game data never leaves this device.
   </p>
 
   <!-- ============ Ticket generator ============ -->
@@ -71,6 +73,73 @@
     </div>
     <p class="status" id="strip-status" role="status"></p>
     <div id="strip-output" class="tickets-grid" aria-live="polite"></div>
+  </section>
+
+  <!-- ============ Booking allocation ============ -->
+  <section id="allocation" class="card">
+    <div class="card-head">
+      <h2>Booking Allocation <span class="hindi">बुकिंग बांटें</span></h2>
+      <p>Paste the booking list, set your free-ticket offers, and get shuffled,
+         unique tickets for every player — ready to copy for WhatsApp, download
+         as CSV, or print player-wise. No player gets consecutive ticket numbers.</p>
+    </div>
+
+    <div class="allocation-layout">
+      <div>
+        <label class="field field-wide">
+          <span>Bookings — one player per line</span>
+          <textarea id="bookings-input" rows="8" spellcheck="false"
+            placeholder="Player 1, 4&#10;Player 2, 3&#10;Player 3 - 5&#10;Player 4: 6"></textarea>
+        </label>
+        <p class="hint">
+          Format: <code>Name, booked</code> — tab, <code>Name - 4</code> and
+          <code>Name: 4</code> also work. Blank lines are ignored.
+          If a name repeats, its bookings are merged into one.
+        </p>
+        <div class="controls">
+          <button type="button" class="btn" id="bookings-sample-btn">Fill sample bookings</button>
+        </div>
+      </div>
+
+      <fieldset class="offers-box">
+        <legend>Free-ticket offers <span class="hindi">ऑफ़र</span></legend>
+        <label class="toggle">
+          <input type="checkbox" id="offers-enabled" checked>
+          <span>Offers on</span>
+        </label>
+        <div class="offer-rows" id="offer-rows">
+          <div class="offer-row">
+            <label>Book <input type="number" class="offer-min" min="1" value="4" inputmode="numeric" aria-label="Booked tickets for offer 1"></label>
+            <label>get <input type="number" class="offer-free" min="0" value="1" inputmode="numeric" aria-label="Free tickets for offer 1"> free</label>
+          </div>
+          <div class="offer-row">
+            <label>Book <input type="number" class="offer-min" min="1" value="5" inputmode="numeric" aria-label="Booked tickets for offer 2"></label>
+            <label>get <input type="number" class="offer-free" min="0" value="2" inputmode="numeric" aria-label="Free tickets for offer 2"> free</label>
+          </div>
+          <div class="offer-row">
+            <label>Book <input type="number" class="offer-min" min="1" value="6" inputmode="numeric" aria-label="Booked tickets for offer 3"></label>
+            <label>get <input type="number" class="offer-free" min="0" value="3" inputmode="numeric" aria-label="Free tickets for offer 3"> free</label>
+          </div>
+        </div>
+        <p class="hint">
+          Only the highest matching offer applies — offers never stack.
+          With these defaults, booking 7 matches the “book 6” offer, so
+          3 free tickets are added and 10 are sent. Booking 3 sends exactly 3.
+        </p>
+      </fieldset>
+    </div>
+
+    <div class="controls">
+      <button type="button" class="btn btn-primary" id="allocate-btn">Allocate tickets</button>
+      <div class="controls-spacer"></div>
+      <button type="button" class="btn" id="copy-allocation-btn">Copy all (WhatsApp text)</button>
+      <button type="button" class="btn" id="download-allocation-btn">Download CSV</button>
+      <button type="button" class="btn" id="print-allocation-btn">Print player-wise</button>
+    </div>
+    <p class="status" id="allocation-status" role="status"></p>
+    <div id="allocation-messages" aria-live="polite"></div>
+    <div id="allocation-summary"></div>
+    <div id="allocation-output"></div>
   </section>
 
   <!-- ============ Validator ============ -->
@@ -136,6 +205,7 @@
 </footer>
 
 <script src="src/tambola.js"></script>
+<script src="src/allocation.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
