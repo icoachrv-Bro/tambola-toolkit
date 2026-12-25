@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tambola Toolkit — Free Ticket Generator, Validator &amp; Caller Board</title>
+<meta name="description" content="Free open-source organizer toolkit for online Tambola / Housie hosts: valid ticket generator, 6-ticket strip sets, ticket validator and caller board. No login; everything runs in your browser.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">90</span>
+      <div>
+        <h1>Tambola Toolkit</h1>
+        <p class="tagline">Free tools for Tambola / Housie hosts <span class="hindi">· तंबोला के लिए मुफ़्त टूल</span></p>
+      </div>
+    </div>
+    <nav class="main-nav" aria-label="Tools">
+      <a href="#generator">Tickets</a>
+      <a href="#strip">Strip Set</a>
+      <a href="#validator">Validator</a>
+      <a href="#caller">Caller Board</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="intro">
+    Generate valid tickets, check any ticket, and call numbers — right in your
+    browser. <strong>No login, no uploads:</strong> your game data never leaves this device.
+  </p>
+
+  <!-- ============ Ticket generator ============ -->
+  <section id="generator" class="card">
+    <div class="card-head">
+      <h2>Ticket Generator <span class="hindi">टिकट बनाएं</span></h2>
+      <p>Every ticket is valid: 15 numbers, 5 per row, each number in its correct column.</p>
+    </div>
+    <div class="controls">
+      <label class="field">
+        <span>How many tickets?</span>
+        <input type="number" id="ticket-count" min="1" max="90" value="6" inputmode="numeric">
+      </label>
+      <button type="button" class="btn btn-primary" id="generate-btn">Generate tickets</button>
+      <div class="controls-spacer"></div>
+      <button type="button" class="btn" id="copy-tickets-btn">Copy as text</button>
+      <button type="button" class="btn" id="download-tickets-btn">Download CSV</button>
+      <button type="button" class="btn" id="print-tickets-btn">Print</button>
+    </div>
+    <p class="status" id="generator-status" role="status"></p>
+    <div id="tickets-output" class="tickets-grid" aria-live="polite"></div>
+  </section>
+
+  <!-- ============ Strip set ============ -->
+  <section id="strip" class="card">
+    <div class="card-head">
+      <h2>Strip Set — 6 Tickets, Numbers 1–90 <span class="hindi">पूरी पट्टी</span></h2>
+      <p>One set of 6 tickets that together contain every number from 1 to 90 exactly once.
+         Ideal for a full house game where every number must appear.</p>
+    </div>
+    <div class="controls">
+      <button type="button" class="btn btn-primary" id="strip-btn">Generate strip set</button>
+      <div class="controls-spacer"></div>
+      <button type="button" class="btn" id="copy-strip-btn">Copy as text</button>
+      <button type="button" class="btn" id="download-strip-btn">Download CSV</button>
+      <button type="button" class="btn" id="print-strip-btn">Print</button>
+    </div>
+    <p class="status" id="strip-status" role="status"></p>
+    <div id="strip-output" class="tickets-grid" aria-live="polite"></div>
+  </section>
+
+  <!-- ============ Validator ============ -->
+  <section id="validator" class="card">
+    <div class="card-head">
+      <h2>Ticket Validator <span class="hindi">टिकट जांचें</span></h2>
+      <p>Paste a ticket as 3 lines of 9 cells. Separate cells with commas;
+         leave a cell empty (or write <code>-</code> or <code>0</code>) for a blank.</p>
+    </div>
+    <label class="field field-wide">
+      <span class="visually-hidden">Ticket to validate</span>
+      <textarea id="validator-input" rows="4" spellcheck="false"
+        placeholder="3,,22,,45,,63,,84&#10;,14,,36,,55,,74,88&#10;7,18,,39,49,,,79,"></textarea>
+    </label>
+    <div class="controls">
+      <button type="button" class="btn btn-primary" id="validate-btn">Validate ticket</button>
+      <button type="button" class="btn" id="validator-example-btn">Fill an example</button>
+    </div>
+    <div id="validator-result" aria-live="polite"></div>
+  </section>
+
+  <!-- ============ Caller board ============ -->
+  <section id="caller" class="card">
+    <div class="card-head">
+      <h2>Caller Board <span class="hindi">नंबर बोलें</span></h2>
+      <p>Tap a number when it is called, or draw one at random. Works full-screen on a phone during the game.</p>
+    </div>
+    <div class="caller-stats">
+      <div class="stat">
+        <span class="stat-value" id="last-called">–</span>
+        <span class="stat-label">Last called</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" id="called-count">0 / 90</span>
+        <span class="stat-label">Called</span>
+      </div>
+      <div class="controls caller-controls">
+        <button type="button" class="btn btn-primary" id="draw-btn">Draw random number</button>
+        <button type="button" class="btn" id="undo-btn">Undo last</button>
+        <button type="button" class="btn btn-danger" id="reset-caller-btn">Reset board</button>
+      </div>
+    </div>
+    <div id="caller-board" class="caller-board" role="group" aria-label="Numbers 1 to 90"></div>
+    <p class="caller-history"><span class="stat-label">Called so far:</span>
+      <span id="called-history">none yet</span></p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>
+      <strong>Tambola Toolkit</strong> is free and open source (MIT), built and maintained by
+      <a href="https://github.com/icoachrv-Bro">Ravi Parscha</a>, founder of ClubSakhi.
+      Source code and feedback:
+      <a href="https://github.com/icoachrv-Bro/tambola-toolkit">github.com/icoachrv-Bro/tambola-toolkit</a>
+    </p>
+    <p class="footer-note">
+      Organizer utility only — it does not handle payments or prizes.
+      Please follow the laws that apply in your area.
+    </p>
+  </div>
+</footer>
+
+<script src="src/tambola.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
