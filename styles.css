@@ -576,6 +576,182 @@ main.wrap { padding-top: 22px; padding-bottom: 8px; }
 
 .caller-history .stat-label { color: var(--muted); }
 
+/* ---------- Winner checker ---------- */
+
+.winner-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: start;
+  margin-bottom: 10px;
+}
+
+@media (max-width: 760px) {
+  .winner-layout { grid-template-columns: 1fr; }
+}
+
+.ticket td.matched {
+  background: var(--gold);
+  color: var(--green-900);
+  box-shadow: inset 0 0 0 2px var(--green-800);
+}
+
+.winner-summary {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--green-800);
+  margin: 4px 0 12px;
+}
+
+.winner-result-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 440px) 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 760px) {
+  .winner-result-grid { grid-template-columns: 1fr; }
+}
+
+.pattern-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.pattern-list li {
+  border: 1.5px solid var(--green-100);
+  border-radius: 10px;
+  padding: 9px 13px;
+  background: #fff;
+  font-size: 15px;
+}
+
+.pattern-list li.pattern-done {
+  background: #e7f3ec;
+  border-color: var(--ok);
+  font-weight: 700;
+  color: var(--green-900);
+}
+
+.pattern-list .pattern-name { font-weight: 700; color: var(--green-800); }
+.pattern-done .pattern-name { color: var(--green-900); }
+
+/* ---------- Dividend calculator ---------- */
+
+.field select {
+  padding: 10px 12px;
+  font-size: 16px;
+  border: 1.5px solid var(--green-100);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+}
+
+.field select:focus-visible {
+  outline: 2px solid var(--green-600);
+  outline-offset: 1px;
+}
+
+.dividend-head,
+.dividend-row {
+  display: grid;
+  grid-template-columns: 130px 96px 150px 1fr 86px;
+  gap: 10px;
+  align-items: center;
+}
+
+.dividend-head {
+  font-size: 12.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  padding: 0 2px 6px;
+}
+
+.dividend-row {
+  padding: 7px 2px;
+  border-top: 1px solid var(--green-100);
+}
+
+.dividend-name {
+  font-weight: 700;
+  color: var(--green-800);
+  font-size: 15px;
+}
+
+.dividend-row input[type="number"],
+.dividend-row input[type="text"],
+.dividend-row select {
+  width: 100%;
+  padding: 9px 10px;
+  font-size: 15.5px;
+  border: 1.5px solid var(--green-100);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--ink);
+}
+
+.dividend-row input[type="number"] { text-align: center; }
+
+.dividend-row input:focus-visible,
+.dividend-row select:focus-visible {
+  outline: 2px solid var(--green-600);
+  outline-offset: 1px;
+}
+
+.dividend-notkept {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--green-800);
+  cursor: pointer;
+}
+
+.dividend-notkept input[type="checkbox"] {
+  width: 19px;
+  height: 19px;
+  accent-color: var(--green-700);
+  cursor: pointer;
+}
+
+.dividend-row.row-not-kept { opacity: 0.45; }
+.dividend-row.row-not-kept .dividend-name { text-decoration: line-through; }
+
+@media (max-width: 760px) {
+  .dividend-head { display: none; }
+  .dividend-row {
+    grid-template-columns: 1fr 84px 128px;
+    grid-template-areas:
+      "name amount mode"
+      "winners winners notkept";
+    row-gap: 8px;
+    padding: 11px 2px;
+  }
+  .dividend-name { grid-area: name; }
+  .dividend-amount { grid-area: amount; }
+  .dividend-mode { grid-area: mode; }
+  .dividend-winners { grid-area: winners; }
+  .dividend-notkept { grid-area: notkept; justify-content: flex-end; }
+}
+
+.summary-table tr.top-winner td {
+  background: #fdf3d7;
+  font-weight: 800;
+  color: var(--green-900);
+}
+
+.summary-table td.amount-cell,
+.summary-table th.amount-cell { text-align: right; }
+
+.dividend-breakdown td .share-list { color: var(--muted); font-size: 13.5px; }
+
 /* ---------- Footer ---------- */
 
 .site-footer {
@@ -620,14 +796,20 @@ main.wrap { padding-top: 22px; padding-bottom: 8px; }
   body.print-generator #allocation,
   body.print-generator #validator,
   body.print-generator #caller,
+  body.print-generator #winner,
+  body.print-generator #dividends,
   body.print-strip #generator,
   body.print-strip #allocation,
   body.print-strip #validator,
   body.print-strip #caller,
+  body.print-strip #winner,
+  body.print-strip #dividends,
   body.print-allocation #generator,
   body.print-allocation #strip,
   body.print-allocation #validator,
-  body.print-allocation #caller {
+  body.print-allocation #caller,
+  body.print-allocation #winner,
+  body.print-allocation #dividends {
     display: none !important;
   }
   /* Allocation printout: player headings + their tickets only. */

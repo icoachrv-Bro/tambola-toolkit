@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tambola Toolkit — Free Ticket Generator, Booking Allocation, Validator &amp; Caller Board</title>
-<meta name="description" content="Free open-source organizer toolkit for online Tambola / Housie hosts: valid ticket generator, booking allocation with free-ticket offers, 6-ticket strip sets, ticket validator and caller board. No login; everything runs in your browser.">
-<link rel="stylesheet" href="styles.css?v=0.2.0">
+<title>Tambola Toolkit — Free Ticket Generator, Booking Allocation, Winner Checker &amp; Dividend Calculator</title>
+<meta name="description" content="Free open-source organizer toolkit for online Tambola / Housie hosts: valid ticket generator, booking allocation with free-ticket offers, 6-ticket strip sets, ticket validator, caller board, winner checker and dividend calculator. No login; everything runs in your browser.">
+<link rel="stylesheet" href="styles.css?v=0.3.0">
 </head>
 <body>
 
@@ -24,6 +24,8 @@
       <a href="#allocation">Allocation</a>
       <a href="#validator">Validator</a>
       <a href="#caller">Caller Board</a>
+      <a href="#winner">Winner Checker</a>
+      <a href="#dividends">Dividends</a>
     </nav>
   </div>
 </header>
@@ -31,8 +33,8 @@
 <main class="wrap">
 
   <p class="intro">
-    Generate valid tickets, allocate bookings with free-ticket offers, check any
-    ticket, and call numbers — right in your browser.
+    Generate valid tickets, allocate bookings with free-ticket offers, call
+    numbers, check winners and settle dividends — right in your browser.
     <strong>No login, no uploads:</strong> your game data never leaves this device.
   </p>
 
@@ -187,6 +189,107 @@
       <span id="called-history">none yet</span></p>
   </section>
 
+  <!-- ============ Winner checker ============ -->
+  <section id="winner" class="card">
+    <div class="card-head">
+      <h2>Winner Checker <span class="hindi">विनर जांचें</span></h2>
+      <p>Paste a player's ticket and the called numbers to see what is matched
+         and which patterns are complete: Quick 5, Corners, Topline,
+         Middleline, Bottomline and Full House.</p>
+    </div>
+
+    <div class="winner-layout">
+      <div>
+        <label class="field field-wide">
+          <span>Ticket — 3 lines of 9 cells</span>
+          <textarea id="winner-ticket-input" rows="4" spellcheck="false"
+            placeholder="3,,22,,45,,63,,84&#10;,14,,36,,55,,74,88&#10;7,18,,39,49,,,79,"></textarea>
+        </label>
+        <p class="hint">
+          Same format as the validator: commas between cells,
+          blank / <code>-</code> / <code>0</code> for an empty cell.
+        </p>
+        <div class="controls">
+          <button type="button" class="btn" id="winner-example-btn">Fill an example</button>
+        </div>
+      </div>
+
+      <div>
+        <label class="field field-wide">
+          <span>Called numbers</span>
+          <textarea id="called-input" rows="4" spellcheck="false"
+            placeholder="3, 22, 45, 63, 84, 14, 36"></textarea>
+        </label>
+        <p class="hint">
+          Separate numbers with commas or spaces. Or import them straight
+          from the Caller Board above.
+        </p>
+        <div class="controls">
+          <button type="button" class="btn" id="use-caller-btn">Use caller board numbers</button>
+          <button type="button" class="btn" id="clear-called-btn">Clear</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button type="button" class="btn btn-primary" id="check-winner-btn">Check ticket</button>
+    </div>
+    <p class="status" id="winner-status" role="status"></p>
+    <div id="winner-result" aria-live="polite"></div>
+    <p class="hint">
+      Only the standard patterns above are checked here. Other dividends
+      (Bamboo, Junior, Senior, Breakfast, Lunch, Dinner, Aprilfool, …)
+      are judged by the host as usual — settle their money in the
+      Dividend Calculator below.
+    </p>
+  </section>
+
+  <!-- ============ Dividend calculator ============ -->
+  <section id="dividends" class="card">
+    <div class="card-head">
+      <h2>Dividend Calculator <span class="hindi">डिविडेंड हिसाब</span></h2>
+      <p>Pick a preset, type the winner names against each dividend, and get
+         per-person totals ready to copy for WhatsApp or download as CSV.</p>
+    </div>
+
+    <div class="controls">
+      <label class="field">
+        <span>Game preset</span>
+        <select id="dividend-preset">
+          <option value="daily" selected>Daily game</option>
+          <option value="bumper">Bumper game</option>
+        </select>
+      </label>
+      <button type="button" class="btn" id="dividend-sample-btn">Fill sample winners</button>
+      <button type="button" class="btn" id="dividend-clear-btn">Clear winners</button>
+    </div>
+    <p class="hint" id="dividend-preset-hint"></p>
+    <p class="hint">
+      Winners: comma-separated names. The same name twice means that person
+      won on two tickets and is paid per ticket. Tick <strong>Not kept</strong>
+      for a dividend you are not playing. Amounts and divide/each can be
+      edited for every row. When an amount is divided, shares are rounded
+      to the nearest rupee and the first winner is adjusted by the
+      difference, so the shares always add up to the full amount
+      (₹100 among 3 = 34 + 33 + 33).
+    </p>
+
+    <div class="dividend-head" aria-hidden="true">
+      <span>Dividend</span><span>Amount ₹</span><span>Mode</span>
+      <span>Winners</span><span>Not kept</span>
+    </div>
+    <div id="dividend-rows"></div>
+
+    <div class="controls">
+      <button type="button" class="btn btn-primary" id="calculate-dividends-btn">Calculate dividends</button>
+      <div class="controls-spacer"></div>
+      <button type="button" class="btn" id="copy-dividends-btn">Copy result (WhatsApp text)</button>
+      <button type="button" class="btn" id="download-dividends-btn">Download CSV</button>
+    </div>
+    <p class="status" id="dividend-status" role="status"></p>
+    <div id="dividend-result" aria-live="polite"></div>
+  </section>
+
 </main>
 
 <footer class="site-footer">
@@ -204,8 +307,9 @@
   </div>
 </footer>
 
-<script src="src/tambola.js?v=0.2.0"></script>
-<script src="src/allocation.js?v=0.2.0"></script>
-<script src="app.js?v=0.2.0"></script>
+<script src="src/tambola.js?v=0.3.0"></script>
+<script src="src/allocation.js?v=0.3.0"></script>
+<script src="src/winners.js?v=0.3.0"></script>
+<script src="app.js?v=0.3.0"></script>
 </body>
 </html>

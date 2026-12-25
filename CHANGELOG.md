@@ -4,6 +4,43 @@ All notable changes to Tambola Toolkit are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.3.0] - 2026-12-26
+
+### Added
+
+- **Winner checker** — paste a ticket and the called numbers (typed, or
+  imported from the caller board with one tap) and see matched numbers
+  highlighted on the grid, the matched count out of 15, and the status
+  of Quick 5, Corners, Topline, Middleline, Bottomline and Full House —
+  done, or exactly which numbers are still needed. Invalid tickets and
+  invalid/duplicate/out-of-range called numbers get clear error messages.
+  Only these standard patterns are defined; other dividends (Bamboo,
+  Junior, Senior, Breakfast, Lunch, Dinner, Aprilfool, …) are judged by
+  the host and settled in the calculator.
+- **Dividend calculator** — all 16 dividends in announcement order
+  (Quick 5, Corners, Bamboo, Topline, Middleline, Bottomline, Junior,
+  Senior, Breakfast, Lunch, Dinner, Aprilfool, House 1, House 2,
+  House 3, Lucky Draw) with Daily and Bumper presets, editable amounts,
+  divide-equally / full-amount-each modes and a "not kept" skip per
+  dividend. Winner names are comma-separated; the same name twice means
+  that person won on two tickets and is paid per ticket.
+  - Daily preset: Quick 5–Aprilfool ₹40 to each winning ticket (no
+    division); House 1/2/3 ₹100 divided; Lucky Draw ₹20 divided.
+  - Bumper preset: Quick 5–Aprilfool ₹100 divided; House 1 ₹200,
+    House 2 ₹250, House 3 ₹300 divided; Lucky Draw ₹50 divided.
+  - Divided shares are rounded to the nearest rupee with the first
+    winner adjusted by the difference, so shares always reconcile to
+    the full amount (₹100 among 3 = 34 + 33 + 33).
+  - Results: per-dividend breakdown, per-person totals sorted
+    descending with the top winner highlighted, grand total,
+    WhatsApp-ready result text and CSV download (person totals +
+    dividend breakdown). Sample winners included.
+- Winner/dividend logic in `src/winners.js`, shared between the browser
+  app and Node, with tests for pattern checking, called-number parsing
+  and dividend math.
+- Asset cache-busting bumped to `?v=0.3.0` so returning visitors always
+  load the new code.
+
 ## [0.2.0] - 2026-12-26
 
 ### Added
